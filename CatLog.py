@@ -77,7 +77,7 @@ args = parser.parse_args()
 
 # Re-order files as the standard unix order will not reflect the
 # true order for very large iteration runs.
-pattern = '[_\-ned]{0,2}(\d+)[_\-ned]{0,2}(\d+)?\.[(log)|(sat)|(mag)]'
+pattern = r'[_\-ned]{0,2}(\d+)[_\-ned]{0,2}(\d+)?\.[(log)|(sat)|(mag)]'
 if len(args.files) > 1:
     # Get all file iterations.
     iters = {}
