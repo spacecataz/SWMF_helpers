@@ -117,8 +117,10 @@ if out.tell() > 0:
     out.seek(0, 0)
 
 # Load and store header:
-out.readline()  # garbage
-head = out.readline()  # Header.
+out.readline()                 # First line is always info.
+head = out.readline()          # Read header; watch out for comments.
+while head[0] == '#':
+    head = out.readline()
 nbytes = len(out.readline())
 
 # Using header info, create list of indexes corresponding to time.
@@ -182,7 +184,9 @@ for f in args.files:
     nextfile.close()
     # Read header; skip this file if header is different.
     lines.pop(0)
-    nowhead = lines.pop(0)
+    nowhead = lines.pop(0)  # Watch out for comments...
+    while nowhead[0] == '#':
+        nowhead = lines.pop(0)
     if nowhead != head:
         if args.debug:
             print(head)
